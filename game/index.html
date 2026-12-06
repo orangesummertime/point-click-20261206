@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Lighthouse — a point and click adventure</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="The Last Lighthouse, a point and click adventure game">
+  <svg id="scene" viewBox="0 0 1280 600" preserveAspectRatio="xMidYMid meet" role="img"
+       aria-label="A lighthouse on a rocky shore at night, under a starry sky">
+    <defs>
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#060a24"/>
+        <stop offset="0.55" stop-color="#101a3e"/>
+        <stop offset="1" stop-color="#2c3a5e"/>
+      </linearGradient>
+      <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#14264a"/>
+        <stop offset="1" stop-color="#060d20"/>
+      </linearGradient>
+      <linearGradient id="towerGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#e8dcc3"/>
+        <stop offset="0.55" stop-color="#f4ead2"/>
+        <stop offset="1" stop-color="#c9b48f"/>
+      </linearGradient>
+      <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#ffe9a8" stop-opacity="0.95"/>
+        <stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="lampGlow" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#ffd970" stop-opacity="0.9"/>
+        <stop offset="1" stop-color="#ffd970" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="moonGlow" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#f2ead0" stop-opacity="0.55"/>
+        <stop offset="1" stop-color="#f2ead0" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <!-- night sky -->
+    <rect x="0" y="0" width="1280" height="430" fill="url(#skyGrad)"/>
+    <g fill="#ffffff">
+      <circle cx="60" cy="50" r="1.8" opacity="0.9"/><circle cx="150" cy="110" r="1.3" opacity="0.7"/>
+      <circle cx="240" cy="40" r="1.5" opacity="0.8"/><circle cx="330" cy="90" r="1.1" opacity="0.6"/>
+      <circle cx="430" cy="45" r="1.7" opacity="0.9"/><circle cx="520" cy="120" r="1.2" opacity="0.6"/>
+      <circle cx="610" cy="55" r="1.6" opacity="0.85"/><circle cx="700" cy="95" r="1.1" opacity="0.6"/>
+      <circle cx="790" cy="40" r="1.8" opacity="0.9"/><circle cx="880" cy="130" r="1.2" opacity="0.6"/>
+      <circle cx="960" cy="60" r="1.5" opacity="0.8"/><circle cx="1150" cy="150" r="1.4" opacity="0.7"/>
+      <circle cx="1230" cy="60" r="1.6" opacity="0.85"/><circle cx="40" cy="180" r="1.3" opacity="0.6"/>
+      <circle cx="370" cy="160" r="1.2" opacity="0.6"/><circle cx="560" cy="180" r="1.4" opacity="0.7"/>
+      <circle cx="760" cy="170" r="1.2" opacity="0.6"/><circle cx="1020" cy="200" r="1.3" opacity="0.65"/>
+      <circle cx="1180" cy="240" r="1.2" opacity="0.6"/><circle cx="200" cy="210" r="1.1" opacity="0.55"/>
+    </g>
+    <circle cx="1080" cy="90" r="110" fill="url(#moonGlow)"/>
+    <circle cx="1080" cy="90" r="42" fill="#f4ecd4"/>
+    <circle cx="1066" cy="78" r="8" fill="#ddd2b2" opacity="0.7"/>
+    <circle cx="1094" cy="100" r="6" fill="#ddd2b2" opacity="0.7"/>
+    <circle cx="1084" cy="72" r="4" fill="#ddd2b2" opacity="0.6"/>
+    <g fill="#1a2447" opacity="0.85">
+      <ellipse cx="300" cy="120" rx="90" ry="16"/>
+      <ellipse cx="360" cy="132" rx="70" ry="13"/>
+      <ellipse cx="880" cy="210" rx="100" ry="15"/>
+      <ellipse cx="950" cy="222" rx="70" ry="12"/>
+    </g>
+
+    <!-- light beam (hidden until the lamp is lit) -->
+    <g id="beam" opacity="0">
+      <polygon points="240,108 1280,30 1280,230" fill="url(#beamGrad)"/>
+      <polygon points="240,108 1280,90 1280,170" fill="url(#beamGrad)" opacity="0.7"/>
+    </g>
+
+    <!-- sea -->
+    <rect x="0" y="430" width="1280" height="170" fill="url(#seaGrad)"/>
+    <g stroke="#8fa8d8" stroke-width="2.5" fill="none" opacity="0.5" stroke-linecap="round">
+      <path d="M40 470 q 30 -10 60 0 t 60 0 t 60 0"/>
+      <path d="M300 500 q 30 -10 60 0 t 60 0 t 60 0"/>
+      <path d="M620 470 q 30 -10 60 0 t 60 0 t 60 0"/>
+      <path d="M900 505 q 30 -10 60 0 t 60 0 t 60 0"/>
+      <path d="M1080 460 q 30 -10 60 0 t 60 0"/>
+      <path d="M180 545 q 30 -10 60 0 t 60 0 t 60 0"/>
+      <path d="M760 550 q 30 -10 60 0 t 60 0 t 60 0"/>
+    </g>
+    <!-- distant ship, waiting for the light -->
+    <g id="distantShip" fill="#0a1026" opacity="0.9">
+      <path d="M1010 452 l 70 0 l -10 14 l -50 0 z"/>
+      <rect x="1040" y="420" width="4" height="34"/>
+      <path d="M1044 420 l 26 26 l -26 0 z"/>
+    </g>
+
+    <!-- rocky shore -->
+    <path d="M0 600 L0 520 L120 500 L260 540 L420 512 L560 545 L700 520 L860 548 L1010 518 L1160 545 L1280 522 L1280 600 Z"
+          fill="#232a3d"/>
+    <path d="M0 600 L0 560 L180 545 L420 570 L640 552 L900 575 L1120 556 L1280 572 L1280 600 Z"
+          fill="#171d2e"/>
+
+    <!-- lighthouse tower -->
+    <g id="lighthouse">
+      <polygon points="196,540 284,540 268,180 212,180" fill="url(#towerGrad)"/>
+      <polygon points="212,180 268,180 264,240 216,240" fill="#a33d31"/>
+      <polygon points="206,330 274,330 270,390 210,390" fill="#a33d31"/>
+      <polygon points="200,470 280,470 276,530 204,530" fill="#a33d31"/>
+      <rect x="228" y="300" width="24" height="34" rx="12" fill="#2c3550" stroke="#8a744e" stroke-width="3"/>
+      <rect x="228" y="410" width="24" height="34" rx="12" fill="#2c3550" stroke="#8a744e" stroke-width="3"/>
+      <!-- door -->
+      <path d="M222 540 v-52 a18 18 0 0 1 36 0 v52 z" fill="#4a3220" stroke="#8a744e" stroke-width="3"/>
+      <circle cx="252" cy="514" r="3" fill="#d9b96a"/>
+    </g>
+    <!-- lantern room -->
+    <g id="lanternRoom">
+      <circle id="lampGlowCircle" cx="240" cy="140" r="86" fill="url(#lampGlow)" opacity="0"/>
+      <rect x="206" y="104" width="68" height="76" rx="6" fill="#1d2742" stroke="#3a2c18" stroke-width="4"/>
+      <rect id="lampGlass" x="214" y="112" width="52" height="60" rx="4" fill="#39415c"/>
+      <line x1="240" y1="104" x2="240" y2="180" stroke="#3a2c18" stroke-width="3"/>
+      <line x1="206" y1="142" x2="274" y2="142" stroke="#3a2c18" stroke-width="3"/>
+      <path d="M196 104 L284 104 L268 76 L212 76 Z" fill="#a33d31"/>
+      <rect x="236" y="58" width="8" height="20" fill="#3a2c18"/>
+      <circle cx="240" cy="54" r="6" fill="#d9b96a"/>
+    </g>
+
+    <!-- keeper Mara, standing by the door -->
+    <g id="keeper" aria-label="Mara, keeper of the lighthouse">
+      <path d="M318 540 L310 452 Q308 430 330 424 L352 424 Q374 430 372 452 L364 540 Z" fill="#274b52"/>
+      <path d="M318 540 L364 540 L360 500 L322 500 Z" fill="#1d3a40"/>
+      <path d="M330 424 L352 424 L350 408 L332 408 Z" fill="#e8b98d"/>
+      <circle cx="341" cy="394" r="17" fill="#e8b98d"/>
+      <path d="M324 392 Q326 372 341 370 Q358 372 358 392 Q350 380 341 381 Q330 380 324 392 Z" fill="#3a2a1c"/>
+      <circle cx="341" cy="372" r="6" fill="#3a2a1c"/>
+      <path d="M330 428 Q341 442 352 428 L352 420 L330 420 Z" fill="#c0392b"/>
+      <path d="M318 448 Q300 470 296 492" stroke="#274b52" stroke-width="11" stroke-linecap="round" fill="none"/>
+      <path d="M364 448 Q382 466 388 486" stroke="#274b52" stroke-width="11" stroke-linecap="round" fill="none"/>
+      <circle cx="296" cy="494" r="7" fill="#e8b98d"/>
+      <circle cx="388" cy="488" r="7" fill="#e8b98d"/>
+      <!-- small hand lantern, unlit -->
+      <g id="handLantern">
+        <rect x="388" y="492" width="16" height="20" rx="3" fill="#3a2c18" stroke="#d9b96a" stroke-width="2"/>
+        <rect x="391" y="496" width="10" height="12" fill="#39415c"/>
+      </g>
+    </g>
+
+    <!-- brass key hanging by the door -->
+    <g id="keyProp">
+      <path d="M288 470 q 6 8 0 14" stroke="#8a744e" stroke-width="3" fill="none"/>
+      <g id="brassKeyArt" transform="translate(284,486)">
+        <circle cx="0" cy="0" r="9" fill="none" stroke="#d9b96a" stroke-width="4"/>
+        <line x1="0" y1="9" x2="0" y2="30" stroke="#d9b96a" stroke-width="4" stroke-linecap="round"/>
+        <line x1="0" y1="24" x2="8" y2="24" stroke="#d9b96a" stroke-width="4" stroke-linecap="round"/>
+        <line x1="0" y1="30" x2="8" y2="30" stroke="#d9b96a" stroke-width="4" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- locked chest at the tower base -->
+    <g id="chestProp">
+      <g id="chestClosed">
+        <rect x="430" y="500" width="110" height="58" rx="8" fill="#6b4423" stroke="#3a2c18" stroke-width="3"/>
+        <path d="M430 508 a55 22 0 0 1 110 0 l 0 6 l -110 0 z" fill="#7d4f28" stroke="#3a2c18" stroke-width="3"/>
+        <rect x="478" y="500" width="14" height="58" fill="#3a2c18"/>
+        <rect x="476" y="520" width="18" height="18" rx="3" fill="#d9b96a" stroke="#3a2c18" stroke-width="2"/>
+        <circle cx="485" cy="529" r="3" fill="#3a2c18"/>
+      </g>
+      <g id="chestOpen" opacity="0">
+        <rect x="430" y="500" width="110" height="58" rx="8" fill="#6b4423" stroke="#3a2c18" stroke-width="3"/>
+        <path d="M430 508 L430 470 a55 22 0 0 1 110 0 l 0 38 z" fill="#7d4f28" stroke="#3a2c18" stroke-width="3" transform="rotate(-38 430 508)"/>
+        <rect x="440" y="506" width="90" height="40" rx="6" fill="#ffd970" opacity="0.85"/>
+        <rect x="470" y="516" width="30" height="20" rx="3" fill="#f4ead2" stroke="#8a744e" stroke-width="2"/>
+        <line x1="470" y1="526" x2="500" y2="526" stroke="#8a744e" stroke-width="2"/>
+      </g>
+    </g>
+
+    <!-- chart table and oil flask -->
+    <g id="chartTable">
+      <rect x="640" y="512" width="150" height="14" rx="4" fill="#5a3a20"/>
+      <rect x="656" y="526" width="12" height="32" fill="#4a3220"/>
+      <rect x="762" y="526" width="12" height="32" fill="#4a3220"/>
+      <g id="seaChartArt" transform="rotate(-4 715 470)">
+        <rect x="648" y="428" width="134" height="86" rx="4" fill="#efe3c2" stroke="#8a744e" stroke-width="3"/>
+        <path d="M660 500 q 30 -28 55 -8 q 25 18 50 -6" stroke="#2c4a6b" stroke-width="3" fill="none"/>
+        <path d="M665 440 q 40 30 90 40" stroke="#a33d31" stroke-width="2.5" fill="none" stroke-dasharray="6 4"/>
+        <path d="M700 445 l 8 18 l -8 -4 l -8 4 z" fill="#a33d31"/>
+        <circle cx="748" cy="488" r="5" fill="none" stroke="#2c4a6b" stroke-width="2"/>
+        <text x="660" y="448" font-family="Georgia, serif" font-size="13" fill="#5a3a20">THE REEF</text>
+      </g>
+      <g id="oilFlaskArt" transform="translate(798,478)">
+        <rect x="-7" y="-34" width="14" height="10" rx="2" fill="#8a6a3a"/>
+        <path d="M-4 -24 L4 -24 L10 -6 Q14 8 8 16 L-8 16 Q-14 8 -10 -6 Z" fill="#3f7d5a" stroke="#274b34" stroke-width="2"/>
+        <rect x="-8" y="-2" width="16" height="10" rx="2" fill="#efe3c2" opacity="0.9"/>
+      </g>
+    </g>
+
+    <!-- hotspot markers: glowing rings that say "click me" -->
+    <g id="hotspotLayer" fill="none" stroke="#ffd970" stroke-width="3" stroke-dasharray="10 7">
+      <g class="hotspot" id="hotspot-lantern" data-hotspot="lantern" tabindex="0" role="button"
+         aria-label="Brass lantern in the lantern room">
+        <circle class="hotspot-ring" cx="240" cy="142" r="62"/>
+        <text class="hotspot-tag" x="240" y="66" text-anchor="middle">the great lamp</text>
+      </g>
+      <g class="hotspot" id="hotspot-chart" data-hotspot="chart" tabindex="0" role="button"
+         aria-label="Old sea chart on the table">
+        <rect class="hotspot-ring" x="640" y="420" width="150" height="102" rx="12"/>
+        <text class="hotspot-tag" x="715" y="412" text-anchor="middle">the old sea chart</text>
+      </g>
+      <g class="hotspot" id="hotspot-chest" data-hotspot="chest" tabindex="0" role="button"
+         aria-label="Locked wooden chest">
+        <rect class="hotspot-ring" x="422" y="462" width="126" height="104" rx="12"/>
+        <text class="hotspot-tag" x="485" y="454" text-anchor="middle">the locked chest</text>
+      </g>
+      <g class="hotspot" id="hotspot-key" data-hotspot="key" tabindex="0" role="button"
+         aria-label="Brass key hanging by the door">
+        <circle class="hotspot-ring" cx="288" cy="500" r="36"/>
+        <text class="hotspot-tag" x="288" y="452" text-anchor="middle">a brass key</text>
+      </g>
+      <g class="hotspot" id="hotspot-oil" data-hotspot="oil" tabindex="0" role="button"
+         aria-label="Flask of lamp oil on the table">
+        <circle class="hotspot-ring" cx="798" cy="478" r="38"/>
+        <text class="hotspot-tag" x="798" y="428" text-anchor="middle">a flask of oil</text>
+      </g>
+    </g>
+  </svg>
+
+  <div id="dialogueBar" role="status" aria-live="polite">
+    <span id="speakerName">Mara</span>
+    <span id="dialogueText">The lamp is dark, and the ships are out there in the black. I have to light it tonight.</span>
+  </div>
+
+  <div id="inventoryBar" aria-label="Inventory">
+    <span id="inventoryLabel">Satchel</span>
+    <button class="inventory-slot" id="slot-0" type="button" aria-label="Inventory slot 1, empty">
+      <span class="slot-empty">empty</span>
+    </button>
+    <button class="inventory-slot" id="slot-1" type="button" aria-label="Inventory slot 2, empty">
+      <span class="slot-empty">empty</span>
+    </button>
+    <span id="objectiveText">Light the lamp. Open the chest.</span>
+  </div>
+
+  <div id="cursorLabel" hidden></div>
+  <div id="winBanner" hidden>
+    <div id="winTitle">THE LIGHT IS BACK</div>
+    <div id="winSub">The ships will find their way home.</div>
+  </div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

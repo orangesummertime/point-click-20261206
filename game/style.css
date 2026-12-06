@@ -1,0 +1,188 @@
+/* The Last Lighthouse — painted night scene, dialogue bar and inventory strip. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #05070f;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #060a24;
+  user-select: none;
+}
+
+#scene {
+  display: block;
+  width: 1280px;
+  height: 600px;
+}
+
+/* --- hotspots: glowing dashed rings that pulse so they read as usable --- */
+.hotspot { cursor: pointer; outline: none; }
+.hotspot-ring {
+  opacity: 0.55;
+  animation: ringPulse 2.2s ease-in-out infinite;
+  transition: opacity 0.15s ease;
+}
+.hotspot:hover .hotspot-ring,
+.hotspot:focus-visible .hotspot-ring,
+.hotspot.focused .hotspot-ring {
+  opacity: 1;
+  stroke-width: 4;
+}
+.hotspot-tag {
+  fill: #ffe9a8;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-style: italic;
+  letter-spacing: 0.5px;
+  stroke: none;
+  paint-order: stroke;
+  stroke: #060a24;
+  stroke-width: 4px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.hotspot:hover .hotspot-tag,
+.hotspot:focus-visible .hotspot-tag,
+.hotspot.focused .hotspot-tag { opacity: 1; }
+@keyframes ringPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+/* lit lamp glow and beam */
+#lampGlowCircle.lit { opacity: 1; }
+#lampGlass.lit { fill: #ffd970; }
+#beam.lit { opacity: 0.85; animation: beamSway 7s ease-in-out infinite alternate; }
+@keyframes beamSway {
+  from { transform: rotate(-2.5deg); transform-origin: 240px 108px; }
+  to   { transform: rotate(2.5deg);  transform-origin: 240px 108px; }
+}
+#handLantern.lit rect:last-child { fill: #ffd970; }
+
+/* --- dialogue bar --- */
+#dialogueBar {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  height: 64px;
+  padding: 12px 22px;
+  background: rgba(8, 12, 30, 0.96);
+  border-top: 2px solid #8a744e;
+  color: #f4ead2;
+  font-size: 19px;
+  line-height: 1.35;
+}
+#speakerName {
+  flex: 0 0 auto;
+  color: #ffd970;
+  font-weight: bold;
+  font-size: 17px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+#dialogueText { flex: 1 1 auto; }
+
+/* --- inventory strip --- */
+#inventoryBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding: 6px 22px;
+  background: #0a0f24;
+  border-top: 1px solid #2c3a5e;
+  color: #c9d2e8;
+}
+#inventoryLabel {
+  font-size: 15px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8fa8d8;
+}
+.inventory-slot {
+  width: 76px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #131a36;
+  border: 2px dashed #3a4a72;
+  border-radius: 8px;
+  color: #f4ead2;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0 6px;
+}
+.inventory-slot.filled {
+  border-style: solid;
+  border-color: #8a744e;
+  background: #1d2742;
+}
+.inventory-slot.selected {
+  border-color: #ffd970;
+  box-shadow: 0 0 0 2px #ffd97066, 0 0 14px #ffd97055;
+}
+.inventory-slot:focus-visible { outline: 2px solid #ffd970; outline-offset: 2px; }
+.inventory-slot svg { flex: 0 0 auto; }
+.slot-empty { color: #5a6a92; font-style: italic; font-size: 13px; }
+#objectiveText {
+  margin-left: auto;
+  font-style: italic;
+  font-size: 15px;
+  color: #8fa8d8;
+}
+
+/* --- floating cursor label: says what the hotspot answers back --- */
+#cursorLabel {
+  position: absolute;
+  z-index: 20;
+  pointer-events: none;
+  background: rgba(6, 10, 36, 0.92);
+  border: 1px solid #ffd970;
+  border-radius: 6px;
+  color: #ffe9a8;
+  font-size: 14px;
+  font-style: italic;
+  padding: 4px 10px;
+  white-space: nowrap;
+  transform: translate(14px, 14px);
+}
+
+/* --- win banner --- */
+#winBanner[hidden] { display: none; }
+#winBanner {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(6, 10, 36, 0.45);
+  pointer-events: none;
+}
+#winTitle {
+  font-size: 54px;
+  letter-spacing: 6px;
+  color: #ffd970;
+  text-shadow: 0 0 24px #ffd970, 0 2px 0 #3a2c18;
+}
+#winSub {
+  font-size: 21px;
+  font-style: italic;
+  color: #f4ead2;
+  text-shadow: 0 1px 4px #060a24;
+}
